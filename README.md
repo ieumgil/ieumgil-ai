@@ -43,8 +43,6 @@
 
 [예시 일정](https://ieumgil-ai.vercel.app/trip/example)은 실제 AI가 미리 만든 결과라 입력하거나 기다리지 않고 바로 열립니다. 아래 그림은 모두 이 예시 일정 화면입니다. 조건은 휠체어, 자가용(장애인 표지), 12월 19\~20일 1박 2일, 강릉역 도착, 좋아하는 곳 바다·해변과 역사·문화와 전시·박물관, 꼭 가고 싶은 곳 오죽헌입니다. AI를 5번 불러 12초 만에 성격이 다른 일정 3개가 나왔습니다.
 
-<img src="docs/readme/mock/14-compare-desktop.png" width="100%" alt="PC 예시 일정 비교: 왼쪽 일정 3개(안마다 장소 수·이동 시간·전화 확인 곳 수), 가운데 고른 일정의 시간순 장소와 판단(오죽헌 적합 · 공식 정보 없음: 노면), 오른쪽 카카오 지도와 일반 차량 경로선" />
-
 <table>
 <tr><th width="33%">① 일정 3개 비교</th><th width="33%">② 장소마다 판단과 근거</th><th width="33%">③ 출발 전 전화로 확인</th></tr>
 <tr><td align="center" valign="top"><img src="docs/readme/mock/07-result-compare.png" width="240" alt="일정 3가지를 만들었어요: 안마다 실제 장소가 드러나는 제목, 장소 수, 이동 시간, 전화로 확인할 곳 수" /></td><td align="center" valign="top"><img src="docs/readme/mock/08-result-detail.png" width="240" alt="강릉 오죽헌·시립박물관 카드: 시각, 적합 칩, 공식 정보 없음: 노면, 한 줄 이유, 전화, 자세히를 펼친 도착하면 동선과 출처" /></td><td align="center" valign="top"><img src="docs/readme/mock/12-checklist.png" width="240" alt="출발 전 전화로 확인할 곳: 강릉 대도호부 관아 장애인 전용 주차구역, 강문해변 경사로를 물어볼 질문과 전화, 어렵대요를 누르면 다른 곳으로 바꾸기 권유" /></td></tr>
