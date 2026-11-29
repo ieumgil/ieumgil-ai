@@ -13,8 +13,11 @@ describe("README", () => {
   const readme = read("README.md");
   const rows = lines("README.md");
 
-  it("첫 40줄 안에 기상청 배지가 있고 공공데이터포털 15084084로 간다", () => {
-    const badge = rows.slice(0, 40).find((l) => l.includes("[![기상청") && l.includes("https://www.data.go.kr/data/15084084/openapi.do"));
+  // 11/29 README 첫 화면 정리: 데이터·AI 배지는 '기술 스택' 절 맨 위로 옮기고, 첫 화면에는 데이터 출처를 글 링크 한 줄로 둔다
+  it("기술 스택 절에 기상청 배지가 있고 공공데이터포털 15084084로 간다", () => {
+    const start = rows.findIndex((l) => l.startsWith("## 기술 스택"));
+    const end = rows.findIndex((l, i) => i > start && l.startsWith("## "));
+    const badge = rows.slice(start, end).find((l) => l.includes("[![기상청") && l.includes("https://www.data.go.kr/data/15084084/openapi.do"));
     expect(badge).toBeTruthy();
     expect(badge).toContain("img.shields.io/badge/");
     expect(badge).toContain("style=for-the-badge");
@@ -37,6 +40,11 @@ describe("README", () => {
     const refs = rows.slice(rows.findIndex((l) => l.startsWith("## 참고 자료")));
     expect(refs.some((l) => /^\d+\. 공공데이터포털, \[기상청 단기예보 조회서비스\]\(https:\/\/www\.data\.go\.kr\/data\/15084084\/openapi\.do\)/.test(l))).toBe(true);
     expect(refs.some((l) => /^\d+\. 공공데이터포털, \[기상청 중기예보 조회서비스\]\(https:\/\/www\.data\.go\.kr\/data\/15059468\/openapi\.do\)/.test(l))).toBe(true);
+  });
+
+  it("첫 화면(목차 앞) 데이터 출처 줄에 기상청 링크가 있다", () => {
+    const top = rows.slice(0, rows.findIndex((l) => l.startsWith("**목차**"))).join(" ");
+    expect(top).toContain("https://www.data.go.kr/data/15084084/openapi.do");
   });
 
   it("기상청 데이터 출처가 배지·데이터 절·참고 자료 세 곳에 있다", () => {

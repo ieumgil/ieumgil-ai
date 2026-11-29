@@ -14,13 +14,15 @@
 
 <img src="docs/readme/mock/13-home-desktop.png" width="100%" alt="이음길 PC 시작 화면: 설악산·사찰·촛대바위·아르떼뮤지엄 밸리 사진 카드 사이 민트 상자에 '지도로 찾아가는 즐거운 영동 여행길', 아래에 바로가기 5칸(여행 루트 만들기 · 예시 루트 보기 · 관광지 둘러보기 · 서비스 소개 · 작동 원리)" />
 
-| 관광지 | 근거 없이 채운 값 | 필수 조건 위반 | AI 판단 3회 일치 | 웹 접근성 |
+<img src="docs/readme/mock/14-compare-desktop.png" width="100%" alt="PC 예시 일정 비교: 왼쪽 일정 3개(안마다 장소 수·이동 시간·전화 확인 곳 수), 가운데 고른 일정의 시간순 장소와 판단(오죽헌 적합 · 공식 정보 없음: 노면), 오른쪽 카카오 지도와 일반 차량 경로선" />
+
+<sub>예시 일정 화면: AI가 짠 일정 3개를 비교하고, 장소마다 이 사람 기준 판단과 이유를 보여 줍니다.</sub>
+
+| 관광지 | AI가 지어낸 정보 | 휠체어로 못 가는 곳 추천 | 같은 판단 3번에 같은 답 | 자동 점검 |
 | :---: | :---: | :---: | :---: | :---: |
-| **152곳**<br /><sub>강릉·속초·동해 · [원문](data/docs/places/) · [AI 읽기](data/ai/read/)</sub> | **0건**<br /><sub>AI 읽기 1,520항목</sub> | **0건**<br /><sub>규칙 엔진 24가지 조건(시험용 가짜 장소) · AI 가드 테스트 78개</sub> | **85.7%**<br /><sub>Gemini · 6개 장면 119곳 · [평가](data/eval/judge-v1.md)</sub> | **위반 0건**<br /><sub>axe WCAG 2.2 A·AA(글자 대비 제외)</sub> |
+| **152곳**<br /><sub>강릉·속초·동해 · [원문](data/docs/places/)</sub> | **0건**<br /><sub>152곳 × 10항목 · [AI 읽기](data/ai/read/)</sub> | **0건**<br /><sub>조건 24가지로 시험</sub> | **85.7%**<br /><sub>정반대 답 0건 · [평가](data/eval/judge-v1.md)</sub> | **1,176개**<br /><sub>커밋마다 자동 실행</sub><br />[![CI](https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml) |
 
-[![CI](https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml) 단위 테스트 673개 · 화면 흐름 테스트 502개 · 2026 My AI 랩(강릉과학산업진흥원)
-
-[![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/) [![OpenAI](https://img.shields.io/badge/OpenAI_GPT--6_Luna-412991?style=for-the-badge)](https://platform.openai.com/) [![한국관광공사 무장애 여행정보 API](https://img.shields.io/badge/%ED%95%9C%EA%B5%AD%EA%B4%80%EA%B4%91%EA%B3%B5%EC%82%AC_%EB%AC%B4%EC%9E%A5%EC%95%A0_%EC%97%AC%ED%96%89%EC%A0%95%EB%B3%B4_API-0B5FA5?style=for-the-badge)](https://www.data.go.kr/data/15101897/openapi.do) [![행정안전부 공중화장실 표준데이터](https://img.shields.io/badge/%ED%96%89%EC%A0%95%EC%95%88%EC%A0%84%EB%B6%80_%EA%B3%B5%EC%A4%91%ED%99%94%EC%9E%A5%EC%8B%A4_%ED%91%9C%EC%A4%80%EB%8D%B0%EC%9D%B4%ED%84%B0-2E7D32?style=for-the-badge)](https://www.data.go.kr/data/15012892/standard.do) [![기상청 단기·중기예보](https://img.shields.io/badge/%EA%B8%B0%EC%83%81%EC%B2%AD_%EB%8B%A8%EA%B8%B0%C2%B7%EC%A4%91%EA%B8%B0%EC%98%88%EB%B3%B4-3A7BD5?style=for-the-badge)](https://www.data.go.kr/data/15084084/openapi.do) [![Kakao Map](https://img.shields.io/badge/Kakao_Map_%C2%B7_Mobility-FFCD00?style=for-the-badge&logo=kakao&logoColor=000)](https://apis.map.kakao.com/)
+<sub>데이터: [한국관광공사 무장애 여행정보](https://www.data.go.kr/data/15101897/openapi.do) · [행정안전부 공중화장실 표준데이터](https://www.data.go.kr/data/15012892/standard.do) · [기상청 단기·중기예보](https://www.data.go.kr/data/15084084/openapi.do) · [카카오 지도·길찾기](https://apis.map.kakao.com/) | 2026 My AI 랩(강릉과학산업진흥원)</sub>
 
 </div>
 
@@ -268,7 +270,7 @@ AI 지표는 정확도가 아니라 **일관성과 안전 규칙 준수**입니�
 
 <table>
 <tr><th width="17%">항목</th><th width="48%">무엇으로 쟀나</th><th>결과</th></tr>
-<tr><td valign="top">자동 테스트</td><td valign="top">단위 테스트(가짜 AI, 키 없이 실행) · 화면 흐름 테스트(Playwright, 휴대폰 390px · PC 1440px)</td><td valign="top"><a href="https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml"><img src="https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml/badge.svg" alt="CI" /></a> 단위 673개 · 화면 흐름 502개</td></tr>
+<tr><td valign="top">자동 테스트</td><td valign="top">단위 테스트(가짜 AI, 키 없이 실행) · 화면 흐름 테스트(Playwright, 휴대폰 390px · PC 1440px)</td><td valign="top"><a href="https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml"><img src="https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml/badge.svg" alt="CI" /></a> 단위 674개 · 화면 흐름 502개</td></tr>
 <tr><td valign="top">AI 읽기</td><td valign="top">원문에 없는 근거로 채운 값</td><td valign="top"><b>0건</b>(1,520항목)</td></tr>
 <tr><td valign="top">AI 다시 읽기</td><td valign="top">지시문에 예시를 더해 152곳을 다시 읽고, 처음 결과와 항목 값 비교(<a href="data/eval/"><code>data/eval/</code></a>)</td><td valign="top">일치율 <b>96.4%</b> · 경사 '모름' 17곳이 '가능'으로 바뀜</td></tr>
 <tr><td valign="top">고치기</td><td valign="top">장소 바꾸기·순서 고치기·빼기에서 부적합·중복으로 바꾸기 · 검사에 걸린 변경 · 시각을 코드 값으로 쓰는지</td><td valign="top"><b>모두 통과</b></td></tr>
@@ -488,6 +490,8 @@ AI 지표는 정확도가 아니라 **일관성과 안전 규칙 준수**입니�
 
 ## 기술 스택
 
+[![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/) [![OpenAI](https://img.shields.io/badge/OpenAI_GPT--6_Luna-412991?style=for-the-badge)](https://platform.openai.com/) [![한국관광공사 무장애 여행정보 API](https://img.shields.io/badge/%ED%95%9C%EA%B5%AD%EA%B4%80%EA%B4%91%EA%B3%B5%EC%82%AC_%EB%AC%B4%EC%9E%A5%EC%95%A0_%EC%97%AC%ED%96%89%EC%A0%95%EB%B3%B4_API-0B5FA5?style=for-the-badge)](https://www.data.go.kr/data/15101897/openapi.do) [![행정안전부 공중화장실 표준데이터](https://img.shields.io/badge/%ED%96%89%EC%A0%95%EC%95%88%EC%A0%84%EB%B6%80_%EA%B3%B5%EC%A4%91%ED%99%94%EC%9E%A5%EC%8B%A4_%ED%91%9C%EC%A4%80%EB%8D%B0%EC%9D%B4%ED%84%B0-2E7D32?style=for-the-badge)](https://www.data.go.kr/data/15012892/standard.do) [![기상청 단기·중기예보](https://img.shields.io/badge/%EA%B8%B0%EC%83%81%EC%B2%AD_%EB%8B%A8%EA%B8%B0%C2%B7%EC%A4%91%EA%B8%B0%EC%98%88%EB%B3%B4-3A7BD5?style=for-the-badge)](https://www.data.go.kr/data/15084084/openapi.do) [![Kakao Map](https://img.shields.io/badge/Kakao_Map_%C2%B7_Mobility-FFCD00?style=for-the-badge&logo=kakao&logoColor=000)](https://apis.map.kakao.com/)
+
 [![Deploy](https://img.shields.io/badge/deploy-Vercel-000?logo=vercel)](https://ieumgil-ai.vercel.app)
 [![Last commit](https://img.shields.io/github/last-commit/ieumgil/ieumgil-ai?color=3580db)](https://github.com/ieumgil/ieumgil-ai/commits/main)
 
@@ -520,7 +524,7 @@ AI 지표는 정확도가 아니라 **일관성과 안전 규칙 준수**입니�
 | Vercel | 배포(서버 함수에서 AI·카카오·기상청 호출, 진행 단계 스트리밍) | 키는 환경변수에만 |
 | Next.js 16 · React 19 · TypeScript | 화면과 서버 API | TypeScript strict. AI·데이터 규칙은 `src/lib/`에 코드로 |
 | Tailwind CSS v4 · shadcn/ui · Pretendard(SIL OFL 1.1) · 여기어때 잘난체 고딕(시작 화면 히어로 문구·바로가기 이름, GC COMPANY 무료 글꼴) · 자체 호스팅 | 모바일 우선 화면 | 디자인 값은 `globals.css` 한 곳에. 본문 16px · 터치 44px 이상 · 상태는 색 + 기호 + 글자 · rem 단위 |
-| Vitest · Playwright · axe-core · GitHub Actions | 단위 · 화면 흐름 · 웹 접근성 테스트, 푸시마다 자동 검사 | 필수 조건 위반 0건, 근거 없는 판단을 버리는지, 접근성 위반 0건을 테스트로 고정 |
+| Vitest · Playwright · axe-core · GitHub Actions | 단위 · 화면 흐름 · 웹 접근성 테스트, 푸시마다 자동 검사 | 필수 조건 위반 0건, 근거 없는 판단을 버리는지, 접근성 위반 0건(글자 대비 규칙 제외)을 테스트로 고정 |
 
 </details>
 
@@ -551,7 +555,7 @@ docs/               기획 문서, AI 설계, 구현 계획, 디자인 시안, �
 
 ## 실행 방법
 
-Node.js 22 이상에서 `npm install` 뒤 **`npm test`는 키 없이 바로 실행됩니다**(가짜 AI로 도는 단위 테스트 673개). 일정 만들기·지도·날씨를 직접 띄우려면 `.env.example`의 키가 필요합니다.
+Node.js 22 이상에서 `npm install` 뒤 **`npm test`는 키 없이 바로 실행됩니다**(가짜 AI로 도는 단위 테스트 674개). 일정 만들기·지도·날씨를 직접 띄우려면 `.env.example`의 키가 필요합니다.
 
 <details>
 <summary>로컬에서 띄우기 · 환경변수 · 명령</summary>
