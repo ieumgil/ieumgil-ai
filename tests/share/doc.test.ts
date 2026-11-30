@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkShareDoc, expiresAt, newShareId, SHARE_MAX_BYTES, toShareDoc } from "@/lib/share/doc";
+import { ROUTE_CARDS } from "@/lib/trip/route-cards";
 import type { TripView } from "@/lib/trip/view";
 
 const trip = JSON.parse(readFileSync(resolve(__dirname, "../e2e/fixtures/trip-view.json"), "utf8")) as TripView;
@@ -33,6 +34,18 @@ describe("공유할 값 만들기", () => {
 describe("서버 검사", () => {
   it("통과: 만든 그대로의 값", () => {
     expect(checkShareDoc(toShareDoc(trip, option), known)).toBeNull();
+  });
+
+  it("통과: 당일 일정(숙소 없음 = lodging null)", () => {
+    const dayTrip = structuredClone(trip);
+    dayTrip.input = { ...dayTrip.input, lodging: null };
+    expect(checkShareDoc(toShareDoc(dayTrip, option), known)).toBeNull();
+  });
+
+  it("통과: 시작 화면 루트 카드 3장(휠체어 1박 · 어르신 당일 · 유모차 당일)", () => {
+    const all = JSON.parse(readFileSync(resolve(__dirname, "../../data/places.json"), "utf8"));
+    const ids = new Set<string>((all.places ?? all).map((p: { id: string }) => p.id));
+    for (const c of ROUTE_CARDS) expect(checkShareDoc(toShareDoc(c.trip, c.trip.options[0]), ids), c.id).toBeNull();
   });
 
   it("알려진 장소가 아니거나 형식이 틀리면 거절", () => {

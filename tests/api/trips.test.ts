@@ -14,6 +14,7 @@ const req = (body: unknown) => new Request("http://localhost/api/trips", { metho
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
+  vi.useRealTimers();
 });
 
 describe("POST /api/trips", () => {
@@ -29,6 +30,8 @@ describe("POST /api/trips", () => {
     vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service-key");
     const fetchMock = vi.fn<(url: string | URL | Request, init?: RequestInit) => Promise<Response>>(async () => new Response(null, { status: 201 }));
     vi.stubGlobal("fetch", fetchMock);
+    // 시계를 고정 일정(2026-11-21~22) 전으로 — 실제 날짜가 '여행 끝 + 7일'을 넘으면 사라지는 날 검사가 저절로 깨진다(11/30에 깨짐)
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-11-15T12:00:00+09:00") });
     const res = await POST(req(doc));
     expect(res.status).toBe(200);
     expect(res.headers.get("Cache-Control")).toBe("no-store");

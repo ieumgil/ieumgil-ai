@@ -81,7 +81,8 @@ const SCHEMA = {
         disabledPermit: { type: "boolean" },
         categories: strList(20, 6),
         pace: str(20),
-        lodging: str(20),
+        // 당일 일정은 숙소가 없어 null(PlanInput.lodging: LodgingRegion | null) — 문자열만 받으면 당일 일정 공유가 전부 막힌다
+        lodging: { type: ["string", "null"], maxLength: 20 },
         lodging2: str(20),
         mustVisit: { type: "array", maxItems: 10, items: pid },
       },
