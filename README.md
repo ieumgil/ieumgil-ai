@@ -8,11 +8,11 @@
 
 함께 가는 사람과 꼭 필요한 조건을 고르면, AI가 한국관광공사 무장애 정보 문장을 읽고 장소마다 **이 사람 기준으로** 갈 수 있는지 판단해 성격이 다른 일정 2\~3개를 짭니다. 공식 정보가 없는 항목은 숨기지 않고, 출발 전에 전화로 물어볼 질문과 공식 전화번호를 붙입니다.
 
-### [▶ 예시 일정 바로 보기](https://ieumgil-ai.vercel.app/trip/example) · [직접 만들어 보기](https://ieumgil-ai.vercel.app)
+### [▶ 시연 영상 보기](https://youtu.be/4AYbdBXT_7o) · [예시 일정 바로 보기](https://ieumgil-ai.vercel.app/trip/example) · [직접 만들어 보기](https://ieumgil-ai.vercel.app)
 
 <sub>예시 일정: 휠체어 · 자가용(장애인 표지) · 강릉 1박 2일 · 꼭 가고 싶은 곳 오죽헌. 실제 AI가 미리 만든 일정 3개가 입력 없이 바로 열립니다(AI 호출 5회, 12초).</sub>
 
-<img src="docs/readme/mock/13-home-desktop.png" width="100%" alt="이음길 PC 시작 화면: 설악산·사찰·촛대바위·아르떼뮤지엄 밸리 사진 카드 사이 민트 상자에 '지도로 찾아가는 즐거운 영동 여행길', 아래에 바로가기 5칸(여행 루트 만들기 · 예시 루트 보기 · 관광지 둘러보기 · 서비스 소개 · 작동 원리)" />
+<a href="https://youtu.be/4AYbdBXT_7o"><img src="docs/readme/demo-video.png" width="100%" alt="시연 영상 보기(2분 19초, 유튜브): 이음길 PC 시작 화면 위에 재생 버튼. 조건 입력부터 AI 일정 생성, 일정 비교, 장소 바꾸기, 확정·지도, 공유 링크까지 실제 서비스를 조작하는 장면" /></a>
 
 <img src="docs/readme/mock/14-compare-desktop.png" width="100%" alt="PC 예시 일정 비교: 왼쪽 일정 3개(안마다 장소 수·이동 시간·전화 확인 곳 수), 가운데 고른 일정의 시간순 장소와 판단(오죽헌 적합 · 공식 정보 없음: 노면), 오른쪽 카카오 지도와 일반 차량 경로선" />
 
@@ -20,7 +20,7 @@
 
 | 관광지 | AI가 지어낸 정보 | 휠체어로 못 가는 곳 추천 | 같은 판단 3번에 같은 답 | 자동 점검 |
 | :---: | :---: | :---: | :---: | :---: |
-| **152곳**<br /><sub>강릉·속초·동해 · [원문](data/docs/places/)</sub> | **0건**<br /><sub>152곳 × 10항목 · [AI 읽기](data/ai/read/)</sub> | **0건**<br /><sub>조건 24가지로 시험</sub> | **85.7%**<br /><sub>정반대 답 0건 · [평가](data/eval/judge-v1.md)</sub> | **1,176개**<br /><sub>커밋마다 자동 실행</sub><br />[![CI](https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml) |
+| **152곳**<br /><sub>강릉·속초·동해 · [원문](data/docs/places/)</sub> | **0건**<br /><sub>152곳 × 10항목 · [AI 읽기](data/ai/read/)</sub> | **0건**<br /><sub>조건 24가지로 시험</sub> | **85.7%**<br /><sub>정반대 답 0건 · [평가](data/eval/judge-v1.md)</sub> | **1,178개**<br /><sub>커밋마다 자동 실행</sub><br />[![CI](https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml) |
 
 <sub>데이터: [한국관광공사 무장애 여행정보](https://www.data.go.kr/data/15101897/openapi.do) · [행정안전부 공중화장실 표준데이터](https://www.data.go.kr/data/15012892/standard.do) · [기상청 단기·중기예보](https://www.data.go.kr/data/15084084/openapi.do) · [카카오 지도·길찾기](https://apis.map.kakao.com/) | 2026 My AI 랩(강릉과학산업진흥원)</sub>
 
@@ -258,7 +258,7 @@ AI 지표는 정확도가 아니라 **일관성과 안전 규칙 준수**입니�
 <table>
 <tr><th width="17%">항목</th><th width="48%">무엇으로 쟀나</th><th>결과</th></tr>
 <tr><td valign="top">필수 조건 위반</td><td valign="top">규칙 엔진에 기획 문서의 시나리오 10개 + 유형 조합 14가지를 넣어 검사. 장소는 시험용으로 만든 가짜 장소(<a href="tests/engine/fixture.ts"><code>fixture.ts</code></a>)</td><td valign="top"><b>0건</b></td></tr>
-<tr><td valign="top">AI 가드</td><td valign="top">가짜 AI로 근거 없는 판단 · 안전 하한보다 낙관한 판단 · 검사 안 된 일정 노출 · AI 실패를 일부러 만들어 검사(78개, <a href="tests/ai/"><code>tests/ai/</code></a>)</td><td valign="top"><b>모두 막음</b> · 실패하면 규칙 일정</td></tr>
+<tr><td valign="top">AI 가드</td><td valign="top">가짜 AI로 근거 없는 판단 · 안전 하한보다 낙관한 판단 · 검사 안 된 일정 노출 · AI 실패를 일부러 만들어 검사(76개, <a href="tests/ai/"><code>tests/ai/</code></a>)</td><td valign="top"><b>모두 막음</b> · 실패하면 규칙 일정</td></tr>
 <tr><td valign="top">AI 판단</td><td valign="top">6개 장면에서 같은 후보를 3번 판단(<a href="data/eval/judge-v1.md">판단 평가</a>)</td><td valign="top">3번 모두 같음 <b>85.7%</b>(Gemini) · 78.3%(OpenAI) · 두 모델이 정반대로 판단한 곳 <b>0곳</b></td></tr>
 <tr><td valign="top">웹 접근성</td><td valign="top">axe-core로 화면 9개 + 열린 창 5개를 휴대폰·PC에서 검사(<a href="tests/e2e/axe.spec.ts"><code>axe.spec.ts</code></a>). 지도·사진·날씨 외부 호출은 막고 검사</td><td valign="top"><b>위반 0건</b>(글자 대비 규칙은 팀 결정으로 제외)</td></tr>
 </table>
@@ -268,7 +268,7 @@ AI 지표는 정확도가 아니라 **일관성과 안전 규칙 준수**입니�
 
 <table>
 <tr><th width="17%">항목</th><th width="48%">무엇으로 쟀나</th><th>결과</th></tr>
-<tr><td valign="top">자동 테스트</td><td valign="top">단위 테스트(가짜 AI, 키 없이 실행) · 화면 흐름 테스트(Playwright, 휴대폰 390px · PC 1440px)</td><td valign="top"><a href="https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml"><img src="https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml/badge.svg" alt="CI" /></a> 단위 674개 · 화면 흐름 502개</td></tr>
+<tr><td valign="top">자동 테스트</td><td valign="top">단위 테스트(가짜 AI, 키 없이 실행) · 화면 흐름 테스트(Playwright, 휴대폰 390px · PC 1440px)</td><td valign="top"><a href="https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml"><img src="https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml/badge.svg" alt="CI" /></a> 단위 676개 · 화면 흐름 502개</td></tr>
 <tr><td valign="top">AI 읽기</td><td valign="top">원문에 없는 근거로 채운 값</td><td valign="top"><b>0건</b>(1,520항목)</td></tr>
 <tr><td valign="top">AI 다시 읽기</td><td valign="top">지시문에 예시를 더해 152곳을 다시 읽고, 처음 결과와 항목 값 비교(<a href="data/eval/"><code>data/eval/</code></a>)</td><td valign="top">일치율 <b>96.4%</b> · 경사 '모름' 17곳이 '가능'으로 바뀜</td></tr>
 <tr><td valign="top">고치기</td><td valign="top">장소 바꾸기·순서 고치기·빼기에서 부적합·중복으로 바꾸기 · 검사에 걸린 변경 · 시각을 코드 값으로 쓰는지</td><td valign="top"><b>모두 통과</b></td></tr>
@@ -418,19 +418,18 @@ AI 지표는 정확도가 아니라 **일관성과 안전 규칙 준수**입니�
 
 ### 조건 4단계
 
-<table>
-<tr><th width="34%">휴대폰</th><th>PC</th></tr>
-<tr>
-<td align="center" valign="top"><img src="docs/readme/mock/04-conditions.png" width="240" alt="3단계 꼭 필요한 조건: 휠체어를 고르면 켜지는 필수 조건 목록" /></td>
-<td align="center" valign="top"><img src="docs/readme/mock/22-conditions-desktop.png" width="100%" alt="PC 조건 단계: 가운데 필수 조건 목록, 오른쪽 고른 조건 요약(누르면 그 단계로)" /></td>
-</tr>
-</table>
+**PC에서 조건 4단계를 고르는 장면(4배속)**
+
+<!-- 영상 자리 1: 바로 아래 빈 줄에 01-conditions.mp4 를 끌어다 놓기 -->
+
+
+<sub>시연 영상에서 자른 장면(직접 조건을 입력해 만든 일정이라 위 예시 일정과 장소·제목이 다를 수 있어요)</sub>
 
 한 화면에 질문을 하나씩 묻고, 자유 입력 칸은 없습니다. 함께 가는 사람의 유형을 고르면 꼭 필요한 조건이 자동으로 켜집니다. PC에서는 오른쪽에 고른 조건이 쌓이고, 누르면 그 단계로 돌아갑니다.
 
-| 1 언제·어디서 | 2 누구와 | 4 좋아하는 곳 |
-| :---: | :---: | :---: |
-| <img src="docs/readme/mock/02-when.png" width="200" alt="1단계: 달력으로 날짜 고르기" /> | <img src="docs/readme/mock/03-who.png" width="200" alt="2단계: 함께 가는 사람 유형 고르기" /> | <img src="docs/readme/mock/05-taste.png" width="200" alt="4단계: 좋아하는 곳과 일정 밀도" /> |
+| 1 언제·어디서 | 2 누구와 | 3 꼭 필요한 조건 | 4 좋아하는 곳 |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/readme/mock/02-when.png" width="200" alt="1단계: 달력으로 날짜 고르기" /> | <img src="docs/readme/mock/03-who.png" width="200" alt="2단계: 함께 가는 사람 유형 고르기" /> | <img src="docs/readme/mock/04-conditions.png" width="200" alt="3단계 꼭 필요한 조건: 휠체어를 고르면 켜지는 필수 조건 목록" /> | <img src="docs/readme/mock/05-taste.png" width="200" alt="4단계: 좋아하는 곳과 일정 밀도" /> |
 
 ### 관광지 둘러보기
 
@@ -448,13 +447,25 @@ AI 지표는 정확도가 아니라 **일관성과 안전 규칙 준수**입니�
 - 시설로 거르기: [휠체어 진입] [장애인 화장실] [장애인 주차] [엘리베이터] [수유실·기저귀] 가운데 고른 시설이 모두 가능·일부만인 곳만 남깁니다(공식 정보가 없는 곳은 빠진다고 함께 알림)
 - 자세히: 어떤 곳인지 한 줄(AI 정리) · 볼 거리 · 관광공사 소개 원문, 운영시간, 전화, 접근성 10항목
 
-### 고치기 · 확인하기(휴대폰)
+### 고치기 · 확인하기
 
-| 만드는 중 | 장소 바꾸기 | 지도 번호 카드 |
+**AI가 일정을 만드는 장면(실제 시간)**
+
+<!-- 영상 자리 2: 바로 아래 빈 줄에 02-making.mp4 를 끌어다 놓기 -->
+
+
+<sub>시연 영상에서 자른 장면(직접 조건을 입력해 만든 일정이라 위 예시 일정과 장소·제목이 다를 수 있어요)</sub>
+
+**장소 바꾸기**
+
+<!-- 영상 자리 3: 바로 아래 빈 줄에 04-swap.mp4 를 끌어다 놓기 -->
+
+
+<sub>시연 영상에서 자른 장면(직접 조건을 입력해 만든 일정이라 위 예시 일정과 장소·제목이 다를 수 있어요)</sub>
+
+| 지도 번호 카드 | 순서 고치기 | 가기 어려운 곳과 대안 |
 | :---: | :---: | :---: |
-| <img src="docs/readme/mock/06-making.png" width="240" alt="AI가 일정을 만들고 있어요: 진행률, 단계 목록, AI가 살펴보는 장소, 진행 기록" /> | <img src="docs/readme/mock/09-swap.png" width="240" alt="강릉 오죽헌·시립박물관 대신 갈 곳: 근처 후보와 사진, 판단, 거리, 이유" /> | <img src="docs/readme/mock/15-map-card.png" width="240" alt="지도에서 번호를 누르면 뜨는 작은 카드: 사진, 도착 시각, 판단, 일정에서 보기" /> |
-| **순서 고치기** | **가기 어려운 곳과 대안** | |
-| <img src="docs/readme/mock/18-reorder.png" width="240" alt="순서 고치기: 장소마다 위로, 아래로, 빼기 버튼과 처음 일정으로" /> | <img src="docs/readme/mock/17-hard.png" width="240" alt="이번 조건으로 가기 어려운 곳: 이유와 대신 갈 만한 곳" /> | |
+| <img src="docs/readme/mock/15-map-card.png" width="240" alt="지도에서 번호를 누르면 뜨는 작은 카드: 사진, 도착 시각, 판단, 일정에서 보기" /> | <img src="docs/readme/mock/18-reorder.png" width="240" alt="순서 고치기: 장소마다 위로, 아래로, 빼기 버튼과 처음 일정으로" /> | <img src="docs/readme/mock/17-hard.png" width="240" alt="이번 조건으로 가기 어려운 곳: 이유와 대신 갈 만한 곳" /> |
 
 <details>
 <summary>화면마다 자세한 설명</summary>
@@ -470,6 +481,15 @@ AI 지표는 정확도가 아니라 **일관성과 안전 규칙 준수**입니�
 9. **가기 어려운 곳과 대안**: 꼭 가고 싶은 곳, 대표 관광지, 좋아하는 분야 가운데 이번 조건으로 빠진 곳을 이유와 함께 보여 주고, 같은 분야의 가까운 대안을 알려 줍니다.
 
 </details>
+
+### 확정 · 지도 · 공유
+
+**일정을 정하고 지도·전화 확인·공유 링크까지**
+
+<!-- 영상 자리 4: 바로 아래 빈 줄에 06-final-share.mp4 를 끌어다 놓기 -->
+
+
+<sub>시연 영상에서 자른 장면(직접 조건을 입력해 만든 일정이라 위 예시 일정과 장소·제목이 다를 수 있어요)</sub>
 
 ### 디자인
 
@@ -553,7 +573,7 @@ docs/               기획 문서, AI 설계, 구현 계획, 디자인 시안, �
 
 ## 실행 방법
 
-Node.js 22 이상에서 `npm install` 뒤 **`npm test`는 키 없이 바로 실행됩니다**(가짜 AI로 도는 단위 테스트 674개). 일정 만들기·지도·날씨를 직접 띄우려면 `.env.example`의 키가 필요합니다.
+Node.js 22 이상에서 `npm install` 뒤 **`npm test`는 키 없이 바로 실행됩니다**(가짜 AI로 도는 단위 테스트 676개). 일정 만들기·지도·날씨를 직접 띄우려면 `.env.example`의 키가 필요합니다.
 
 <details>
 <summary>로컬에서 띄우기 · 환경변수 · 명령</summary>

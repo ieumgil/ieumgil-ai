@@ -41,7 +41,7 @@ Next.js(App Router) + TypeScript(strict) + Tailwind CSS · 카카오맵 JS SDK(�
 ```
 src/app/            page.tsx(시작: 히어로 · 바로가기 5칸 · 단계 소개 · 루트 카드 3장 · 대표 관광지) · about/(서비스 소개 · how 만든 방법) · fonts/(잘난체 고딕 부분 글꼴) · places/(관광지 둘러보기: 지역·분야·AI 한 줄 소개·접근성 요약 → 꼭 가고 싶은 곳에 담기) · plan/(입력 4단계 · making/(만드는 중))
                     · trip/[id]/(안 비교 → 상세, id = new | example | route-wheelchair·elder·stroller = 루트 카드, 안 하나만) · trip/[id]/final(확정 일정 + 지도)
-                    · api/plan(전체 흐름 + 스트리밍) · api/route-line(카카오 경로선, 저장 안 함) · api/legs · api/trips(공유 링크 저장, 11/14) · api/weather(기상청 예보, 저장 안 함, 11/15) · s/[id](공유 읽기 전용, 서버가 Supabase에서 읽음)
+                    · api/plan(전체 흐름 + 스트리밍) · api/route-line(카카오 경로선, 저장 안 함) · api/legs · api/trips(공유 링크 저장, 11/14) · api/weather(기상청 예보, 저장 안 함, 11/15) · s/[id] (공유 읽기 전용, 서버가 Supabase에서 읽음)
 src/components/     ui/(shadcn, 44px·16px로 고친 것) · plan/(입력 단계 부품) · trip/(결과·확정 화면 부품: 장소 카드·안 고르기·바꾸기 창·체크리스트 · DayWeather 날짜별 날씨 …)
                     · trip/TimelineProgress(시간표 스크롤 진행 원·클리어) · home/(시작 화면: IntroSteps 단계 소개·화면 고정 스크롤 · HomeHero(사진 카드 4장 + 문구 상자, public/home/hero) · QuickMenu(바로가기 5칸, public/home/quick) · FeaturedPlaces) · about/(소개 글 틀 Article · PC 차례 Toc · Figures · AccessChart) · Motion(스크롤 등장·숫자 올라가기 — 소개 글 · 시작 화면 · 관광지 둘러보기, 화면 고정 스크롤에는 안 씀)
                     · WeatherTicker(머리줄 오늘 날씨, 11/25) · map/TripMap.tsx(카카오 지도) · photos/PlacePhoto.tsx(사진·크게 보기) · SiteHeader(모든 화면 머리줄) · PageHeader(내부 화면 공용 머리 띠: 하늘색이 아래로 흐려짐, 11/25) · plan/StepTrail(입력 점선 진행 표시) · plan/MakingScene(만드는 중 점 찍힘) · SiteFooter · TopBar · Logo · Intro · icons
@@ -68,7 +68,7 @@ tests/…             src와 같은 폴더(lib·places·plan·text·trip·api) �
 3. 꼭 필요한 조건: 유형별 필수 조건이 기본으로 켜짐. 고령자면 한 번에 걸을 수 있는 거리(100/300/500m/제한 없음)
 4. 좋아하는 곳: 바다·해변 / 자연·산책 / 역사·문화 / 전시·박물관 / 시장·먹거리 / 전망·체험, 일정 밀도, 꼭 가고 싶은 곳
 - 그다음 `/plan/making`(진행 단계 스트리밍) → `/trip/[id]`(안 2~3개 비교 → 고른 안 상세)
-  → 장소별 [바꾸기](AI가 판단한 근처 후보, 코드가 다시 계산·검사, AI 호출 없음) · 날짜마다 [순서 고치기](위·아래·빼기, 11/14) → 이 일정으로 정하기 → `/trip/[id]/final`(확정 일정 + 지도)
+  → 장소별 [바꾸기] (AI가 판단한 근처 후보, 코드가 다시 계산·검사, AI 호출 없음) · 날짜마다 [순서 고치기] (위·아래·빼기, 11/14) → 이 일정으로 정하기 → `/trip/[id]/final`(확정 일정 + 지도)
 
 ## 유형별 필수 조건 (요약, 상세는 기획 문서)
 - 휠체어: 계단·단차 없는 진입, 엘리베이터(층 있는 곳), 급경사 없음, 포장·데크 노면, 장애인 화장실,
