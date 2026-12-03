@@ -420,20 +420,7 @@ AI 지표는 정확도가 아니라 **일관성과 안전 규칙 준수**입니�
 
 **PC에서 조건 4단계를 고르는 장면(4배속)**
 
-<!-- 영상 자리 1: 바로 아래 빈 줄에 01-conditions.mp4 를 끌어다 놓기 -->
-
-https://github.com/user-attachments/assets/0b0c8154-97ba-4cbb-a17d-ec4b33100db6
-
-
-
-https://github.com/user-attachments/assets/223c40d1-780c-451c-9415-f9b6a2437de7
-
-
-
 https://github.com/user-attachments/assets/155ee440-1d12-4c5b-ae6d-52bd1cbb2b0e
-
-
-
 
 <sub>시연 영상에서 자른 장면(직접 조건을 입력해 만든 일정이라 위 예시 일정과 장소·제목이 다를 수 있어요)</sub>
 
@@ -463,23 +450,13 @@ https://github.com/user-attachments/assets/155ee440-1d12-4c5b-ae6d-52bd1cbb2b0e
 
 **AI가 일정을 만드는 장면(실제 시간)**
 
-<!-- 영상 자리 2: 바로 아래 빈 줄에 02-making.mp4 를 끌어다 놓기 -->
-
-
 https://github.com/user-attachments/assets/863f6715-9253-4906-b67c-8b73bed695fb
-
-
 
 <sub>시연 영상에서 자른 장면(직접 조건을 입력해 만든 일정이라 위 예시 일정과 장소·제목이 다를 수 있어요)</sub>
 
 **장소 바꾸기**
 
-<!-- 영상 자리 3: 바로 아래 빈 줄에 04-swap.mp4 를 끌어다 놓기 -->
-
-
 https://github.com/user-attachments/assets/fefa867d-b2c5-474e-b7cb-5be5ec3de366
-
-
 
 <sub>시연 영상에서 자른 장면(직접 조건을 입력해 만든 일정이라 위 예시 일정과 장소·제목이 다를 수 있어요)</sub>
 
@@ -506,12 +483,7 @@ https://github.com/user-attachments/assets/fefa867d-b2c5-474e-b7cb-5be5ec3de366
 
 **일정을 정하고 지도·전화 확인·공유 링크까지**
 
-<!-- 영상 자리 4: 바로 아래 빈 줄에 06-final-share.mp4 를 끌어다 놓기 -->
-
-
 https://github.com/user-attachments/assets/ce1f5be8-b177-4ccf-9633-7702a1f05be0
-
-
 
 <sub>시연 영상에서 자른 장면(직접 조건을 입력해 만든 일정이라 위 예시 일정과 장소·제목이 다를 수 있어요)</sub>
 
