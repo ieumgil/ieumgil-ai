@@ -20,7 +20,7 @@
 
 | 관광지 | AI가 지어낸 정보 | 휠체어로 못 가는 곳 추천 | 같은 판단 3번에 같은 답 | 자동 점검 |
 | :---: | :---: | :---: | :---: | :---: |
-| **152곳**<br /><sub>강릉·속초·동해 · [원문](data/docs/places/)</sub> | **0건**<br /><sub>152곳 × 10항목 · [AI 읽기](data/ai/read/)</sub> | **0건**<br /><sub>조건 24가지로 시험</sub> | **85.7%**<br /><sub>정반대 답 0건 · [평가](data/eval/judge-v1.md)</sub> | **1,178개**<br /><sub>커밋마다 자동 실행</sub><br />[![CI](https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml) |
+| **152곳**<br /><sub>강릉·속초·동해 · [원문](data/docs/places/)</sub> | **0건**<br /><sub>152곳 × 10항목 · [AI 읽기](data/ai/read/)</sub> | **0건**<br /><sub>조건 24가지로 시험</sub> | **85.7%**<br /><sub>정반대 답 0건 · [평가](data/eval/judge-v1.md)</sub> | **1,183개**<br /><sub>커밋마다 자동 실행</sub><br />[![CI](https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml) |
 
 <sub>데이터: [한국관광공사 무장애 여행정보](https://www.data.go.kr/data/15101897/openapi.do) · [행정안전부 공중화장실 표준데이터](https://www.data.go.kr/data/15012892/standard.do) · [기상청 단기·중기예보](https://www.data.go.kr/data/15084084/openapi.do) · [카카오 지도·길찾기](https://apis.map.kakao.com/) | 2026 My AI 랩(강릉과학산업진흥원)</sub>
 
@@ -268,7 +268,7 @@ AI 지표는 정확도가 아니라 **일관성과 안전 규칙 준수**입니�
 
 <table>
 <tr><th width="17%">항목</th><th width="48%">무엇으로 쟀나</th><th>결과</th></tr>
-<tr><td valign="top">자동 테스트</td><td valign="top">단위 테스트(가짜 AI, 키 없이 실행) · 화면 흐름 테스트(Playwright, 휴대폰 390px · PC 1440px)</td><td valign="top"><a href="https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml"><img src="https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml/badge.svg" alt="CI" /></a> 단위 676개 · 화면 흐름 502개</td></tr>
+<tr><td valign="top">자동 테스트</td><td valign="top">단위 테스트(가짜 AI, 키 없이 실행) · 화면 흐름 테스트(Playwright, 휴대폰 390px · PC 1440px)</td><td valign="top"><a href="https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml"><img src="https://github.com/ieumgil/ieumgil-ai/actions/workflows/ci.yml/badge.svg" alt="CI" /></a> 단위 679개 · 화면 흐름 504개</td></tr>
 <tr><td valign="top">AI 읽기</td><td valign="top">원문에 없는 근거로 채운 값</td><td valign="top"><b>0건</b>(1,520항목)</td></tr>
 <tr><td valign="top">AI 다시 읽기</td><td valign="top">지시문에 예시를 더해 152곳을 다시 읽고, 처음 결과와 항목 값 비교(<a href="data/eval/"><code>data/eval/</code></a>)</td><td valign="top">일치율 <b>96.4%</b> · 경사 '모름' 17곳이 '가능'으로 바뀜</td></tr>
 <tr><td valign="top">고치기</td><td valign="top">장소 바꾸기·순서 고치기·빼기에서 부적합·중복으로 바꾸기 · 검사에 걸린 변경 · 시각을 코드 값으로 쓰는지</td><td valign="top"><b>모두 통과</b></td></tr>
@@ -529,7 +529,7 @@ https://github.com/user-attachments/assets/ce1f5be8-b177-4ccf-9633-7702a1f05be0
 | 기술 | 맡은 일 | 지킨 원칙 |
 | --- | --- | --- |
 | Gemini(`gemini-3.5-flash-lite`) | ① 읽기 · ② 판단(3회) · ③ 일정 2\~3안 · 평가 · 관광지 한 줄 소개 | JSON 스키마로만 받고 코드가 검사(Ajv). 근거가 원문 밖이면 버림. 시각은 쓰지 않음 |
-| OpenAI(GPT-6 Luna, Responses API) | Gemini가 붐비거나 30초 넘게 늦으면 같은 요청을 보내 먼저 온 답을 씀 | 엄격 JSON 스키마, `store: false`. 둘 다 실패하면 규칙 일정 |
+| OpenAI(GPT-6 Luna, Responses API) | Gemini가 오류를 내면 바로, 12초 넘게 늦으면 같은 요청을 보내 먼저 온 답을 씀 | 엄격 JSON 스키마, `store: false`. 둘 다 실패하면 규칙 일정 |
 | 한국관광공사 무장애 여행정보 API | 152곳의 무장애 정보·운영시간·전화·사진의 1차 출처 | 수집 스크립트에서만 호출. 빈칸은 '모름'으로 두고 지어내지 않음 |
 | 행정안전부 전국공중화장실표준데이터(CSV) | 장애인 화장실·기저귀 교환대 보충(31곳) | 스크립트에서만 읽고 원본은 커밋 안 함. 이름이 맞는 곳만, '있음'만 '가능'으로. 출처·기준일 표시 |
 | 기상청 단기·중기예보 API(공공데이터포털) | 확정·공유 화면 날짜별 날씨, 비·눈 날 바깥 장소 주의 | 서버에서만 호출(키 서버 전용), 저장 안 함, 실패하면 날씨 칸만 숨김, 문구는 코드 고정 |
@@ -569,7 +569,7 @@ docs/               기획 문서, AI 설계, 구현 계획, 디자인 시안, �
 
 ## 실행 방법
 
-Node.js 22 이상에서 `npm install` 뒤 **`npm test`는 키 없이 바로 실행됩니다**(가짜 AI로 도는 단위 테스트 676개). 일정 만들기·지도·날씨를 직접 띄우려면 `.env.example`의 키가 필요합니다.
+Node.js 22 이상에서 `npm install` 뒤 **`npm test`는 키 없이 바로 실행됩니다**(가짜 AI로 도는 단위 테스트 679개). 일정 만들기·지도·날씨를 직접 띄우려면 `.env.example`의 키가 필요합니다.
 
 <details>
 <summary>로컬에서 띄우기 · 환경변수 · 명령</summary>

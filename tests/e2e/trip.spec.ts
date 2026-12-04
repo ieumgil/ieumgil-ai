@@ -31,6 +31,19 @@ test("서버가 오류를 보내면 '다시 만들기'를 보여준다", async (
   await expect(page.getByRole("button", { name: "다시 만들기" })).toBeVisible();
 });
 
+test("답이 '완료' 없이 끊기면(서버 시간 한도 등) 계속 기다리지 않고 '다시 만들기'를 보여준다", async ({ page }) => {
+  await page.addInitScript(() => {
+    sessionStorage.setItem(
+      "ieumgil-plan",
+      JSON.stringify({ startDate: "2026-11-21", endDate: "2026-11-21", arrival: "gangneung-station", transport: "taxi", travelers: ["wheelchair"], categories: ["바다·해변"] }),
+    );
+  });
+  await page.route("**/api/plan", (route) => route.fulfill({ status: 200, contentType: "application/x-ndjson", body: '{"stage":"rule"}\n{"stage":"judge"}\n' }));
+  await page.goto("/plan/making");
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("일정을 만들지 못했어요");
+  await expect(page.getByRole("button", { name: "다시 만들기" })).toBeVisible();
+});
+
 test("40초가 넘도록 끝나지 않으면 '늦어요' 안내와 예시 일정(새 탭) 링크를 보여준다", async ({ page }) => {
   await page.clock.install();
   await page.addInitScript(() => {

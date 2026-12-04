@@ -78,9 +78,14 @@ export function MakingStep() {
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
         let buf = "";
+        let finished = false;
         for (;;) {
           const { done, value } = await reader.read();
-          if (done) break;
+          if (done) {
+            // '완료'나 '오류' 없이 끊겼다(서버 시간 한도·연결 끊김) → 계속 기다리게 두지 않는다
+            if (!finished) throw new Error("일정을 만들지 못했어요. 잠시 뒤 다시 시도해 주세요.");
+            break;
+          }
           buf += decoder.decode(value, { stream: true });
           const lines = buf.split("\n");
           buf = lines.pop() ?? "";
@@ -99,6 +104,7 @@ export function MakingStep() {
             }
             setStage(ev.stage);
             if (ev.stage === "done") {
+              finished = true;
               setTarget(100);
               saveTrip(ev.trip);
               setTimeout(() => router.replace("/trip/new"), 450);
