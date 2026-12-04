@@ -8,11 +8,11 @@
 
 함께 가는 사람과 꼭 필요한 조건을 고르면, AI가 한국관광공사 무장애 정보 문장을 읽고 장소마다 **이 사람 기준으로** 갈 수 있는지 판단해 성격이 다른 일정 2\~3개를 짭니다. 공식 정보가 없는 항목은 숨기지 않고, 출발 전에 전화로 물어볼 질문과 공식 전화번호를 붙입니다.
 
-### [▶ 시연 영상 보기](https://youtu.be/4AYbdBXT_7o) · [예시 일정 바로 보기](https://ieumgil-ai.vercel.app/trip/example) · [직접 만들어 보기](https://ieumgil-ai.vercel.app)
+### [▶ 시연 영상 보기](https://youtu.be/nh-SC3vzJGE) · [예시 일정 바로 보기](https://ieumgil-ai.vercel.app/trip/example) · [직접 만들어 보기](https://ieumgil-ai.vercel.app)
 
 <sub>예시 일정: 휠체어 · 자가용(장애인 표지) · 강릉 1박 2일 · 꼭 가고 싶은 곳 오죽헌. 실제 AI가 미리 만든 일정 3개가 입력 없이 바로 열립니다(AI 호출 5회, 12초).</sub>
 
-<a href="https://youtu.be/4AYbdBXT_7o"><img src="docs/readme/demo-video.png" width="100%" alt="시연 영상 보기(2분 19초, 유튜브): 이음길 PC 시작 화면 위에 재생 버튼. 조건 입력부터 AI 일정 생성, 일정 비교, 장소 바꾸기, 확정·지도, 공유 링크까지 실제 서비스를 조작하는 장면" /></a>
+<a href="https://youtu.be/nh-SC3vzJGE"><img src="docs/readme/demo-video.png" width="100%" alt="시연 영상 보기(2분 19초, 유튜브): 이음길 PC 시작 화면 위에 재생 버튼. 조건 입력부터 AI 일정 생성, 일정 비교, 장소 바꾸기, 확정·지도, 공유 링크까지 실제 서비스를 조작하는 장면" /></a>
 
 <img src="docs/readme/mock/14-compare-desktop.png" width="100%" alt="PC 예시 일정 비교: 왼쪽 일정 3개(안마다 장소 수·이동 시간·전화 확인 곳 수), 가운데 고른 일정의 시간순 장소와 판단(오죽헌 적합 · 공식 정보 없음: 노면), 오른쪽 카카오 지도와 일반 차량 경로선" />
 
