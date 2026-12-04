@@ -32,7 +32,7 @@
 
 ## 스택
 Next.js(App Router) + TypeScript(strict) + Tailwind CSS · 카카오맵 JS SDK(표시) · 카카오모빌리티
-다중 경유지 길찾기(실제 이동시간·경로선, 날짜마다 1회 — 다중 목적지는 출발점 10km 밖을 못 재서 안 씀) · Gemini(기본 `gemini-3.5-flash-lite`, 먼저) + OpenAI(`gpt-6-luna`, 503·429·30초 넘게 늦으면 같은 요청을 보내 먼저 온 답, 11/14) — 읽기·판단·계획·풀어주기, JSON 응답
+다중 경유지 길찾기(실제 이동시간·경로선, 날짜마다 1회 — 다중 목적지는 출발점 10km 밖을 못 재서 안 씀) · Gemini(기본 `gemini-3.5-flash-lite`, 먼저) + OpenAI(`gpt-6-luna`, 503·429면 바로, 12초 넘게 늦으면 같은 요청을 보내 먼저 온 답, 11/14) — 읽기·판단·계획·풀어주기, JSON 응답
 · 한국관광공사 무장애 여행정보 API(KorWithService2, 스크립트 전용) · 행정안전부 전국공중화장실표준데이터(CSV, 스크립트 전용, 원본 커밋 안 함) · 기상청 단기·중기예보(공공데이터포털 15084084·15059468, 서버 전용 `/api/weather`, 11/15) · Vercel.
 공유 링크는 Supabase(`trips`, 서버 키로 REST, RLS, 11/14 구현) · 인쇄는 A4 한 장 일정표(`components/trip/PrintSheet.tsx`). Gemini SDK는 `@google/genai`(`client.interactions.create` + `response_format`), OpenAI는 패키지 없이 fetch로 Responses API(엄격 JSON 스키마, `reasoning.effort: none`).
 글꼴 2개만(11/27 시작 화면 새 시안): Pretendard(본문·제목·숫자 전부, SIL OFL 1.1) + 여기어때 잘난체 고딕(시작 화면 히어로 문구·바로가기 이름만, GC COMPANY 무료 글꼴 — 수정·재배포 허용). 둘 다 자체 호스팅.

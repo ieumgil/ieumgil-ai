@@ -153,7 +153,7 @@ export default function HowPage() {
       <Section id="fallback" title={T.fallback}>
         <Points
           items={[
-            { head: "AI가 늦으면 다른 AI에도 물어요", body: "Gemini를 먼저 쓰고, 붐비거나 30초 넘게 답이 없으면 같은 요청을 OpenAI에도 보내 먼저 온 답을 써요." },
+            { head: "AI가 늦으면 다른 AI에도 물어요", body: "Gemini를 먼저 쓰고, 오류가 나면 바로, 12초 넘게 답이 없으면 같은 요청을 OpenAI에도 보내 먼저 온 답을 써요." },
             { head: "둘 다 안 되면 규칙 일정", body: "AI 없이 규칙만으로 일정 하나를 짜요. 꼭 필요한 조건과 시간 검사는 똑같이 해요." },
             { head: "길찾기나 날씨가 실패해도", body: "길찾기를 못 받으면 직선거리로 어림해 '추정'으로 표시해요. 날씨를 못 받으면 날씨 칸만 숨겨요." },
           ]}

@@ -1,6 +1,6 @@
 // 여러 제공자(Gemini 먼저, 붐비거나 늦으면 OpenAI)와 OpenAI 전송. 네트워크 없이 가짜 전송·가짜 fetch로 확인한다.
 import { describe, expect, it } from "vitest";
-import { createLlm, openaiTransport, stripNulls, toStrictSchema, type LlmTransport } from "@/lib/llm";
+import { createLlm, DEFAULT_HEDGE_MS, openaiTransport, stripNulls, toStrictSchema, type LlmTransport } from "@/lib/llm";
 
 const schema = {
   type: "object",
@@ -79,6 +79,36 @@ describe("제공자 순서 (Gemini 먼저 → OpenAI 예비)", () => {
     expect(log).toEqual(["gemini:gemini-3.5-flash-lite", "openai:gpt-x"]);
   });
 
+  it("404(모델 없음)·403도 기다리지 않고 바로 다음 제공자로", async () => {
+    for (const status of [404, 403]) {
+      const log: string[] = [];
+      const waits: number[] = [];
+      const llm = createLlm({
+        providers: [
+          { name: "gemini", transport: scripted("gemini", [{ status }], log) },
+          { name: "openai", transport: scripted("openai", ['{"value":"가능"}'], log), models: { fast: "gpt-x" } },
+        ],
+        sleep: async (ms) => void waits.push(ms),
+      });
+      expect(await llm.json(req)).toMatchObject({ ok: true, model: "gpt-x" });
+      expect(log).toEqual(["gemini:gemini-3.5-flash-lite", "openai:gpt-x"]);
+      expect(waits).toEqual([]);
+    }
+  });
+
+  it("상태 코드 없는 네트워크 오류도 바로 다음 제공자로", async () => {
+    const log: string[] = [];
+    const llm = createLlm({
+      providers: [
+        { name: "gemini", transport: scripted("gemini", [], log) }, // 답이 없으면 그냥 Error를 던진다
+        { name: "openai", transport: scripted("openai", ['{"value":"가능"}'], log), models: { fast: "gpt-x" } },
+      ],
+      sleep: noSleep,
+    });
+    expect(await llm.json(req)).toMatchObject({ ok: true, model: "gpt-x" });
+    expect(log).toEqual(["gemini:gemini-3.5-flash-lite", "openai:gpt-x"]);
+  });
+
   it("두 번 다 형식이 틀리면 다음 제공자로", async () => {
     const log: string[] = [];
     const llm = createLlm({
@@ -113,6 +143,10 @@ function delayed(name: string, ms: number, answer: string, log: string[], aborte
 }
 
 describe("늦으면 다음 제공자에도 보내기", () => {
+  it("기본 대기는 12초 — 평소 Gemini(1~9초)보다 길고, 멈췄을 때 30초씩 잃지 않는다", () => {
+    expect(DEFAULT_HEDGE_MS).toBe(12_000);
+  });
+
   it("앞 제공자가 hedgeMs 넘게 답이 없으면 다음 제공자에도 보내고, 먼저 온 답을 쓰고 늦은 쪽은 취소", async () => {
     const log: string[] = [];
     const aborted: string[] = [];

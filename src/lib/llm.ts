@@ -4,7 +4,7 @@
 // - 출력은 항상 JSON 스키마로 받고 ajv로 다시 검사한다(Gemini는 스키마 일부만 지킨다, OpenAI는 엄격 스키마로 보낸다).
 // - 형식이 틀리면 오류 내용을 붙여 1회 다시 요청, 그래도 틀리면 버린다(ok: false).
 // - 마지막 제공자만 429·5xx·시간 초과를 기다렸다가 다시 시도(지수 대기). 미리 읽기 모델이 끝내 실패하면 빠른 모델로 대체.
-// - 400·401처럼 다시 해도 안 되는 오류는 그 제공자를 건너뛰고 다음 제공자로.
+// - 400·401·403·404처럼 다시 해도 안 되는 오류, 상태 코드 없는 네트워크 오류도 기다리지 않고 바로 다음 제공자로.
 // - 서버·스크립트 전용. 브라우저 코드에서 import하지 않는다(키는 서버에서만).
 
 import Ajv2020, { type ValidateFunction } from "ajv/dist/2020";
@@ -395,11 +395,14 @@ export function openaiTransport(apiKey: string, fetchImpl: typeof fetch = fetch)
 }
 
 let shared: LlmClient | undefined;
-/** 일정 만들기에서 이 시간이 지나도 답이 없으면 다음 제공자로(평소 Gemini는 한 번에 1~9초). Gemini 시간 제한도 30초라 사실상 30초에 넘긴다 */
-export const DEFAULT_HEDGE_MS = 30_000;
+/**
+ * 이 시간이 지나도 답이 없으면 다음 제공자에도 같은 요청을 보낸다(평소 Gemini는 한 번에 1~9초).
+ * 12월 4일 30초 → 12초: Gemini가 멈추면 단계마다 30초를 잃어 90초 한도 안에 평가까지 못 끝낼 수 있었다.
+ */
+export const DEFAULT_HEDGE_MS = 12_000;
 /**
  * 환경변수로 만든 공용 클라이언트. 제공자 순서는 Gemini(빠름) → OpenAI(붐빌 때 받쳐 줌).
- * - Gemini가 503·429·시간 초과면 다시 기다리지 않고 바로 OpenAI로, 30초(AI_HEDGE_MS) 넘게 답이 없으면 OpenAI에도 보내 먼저 온 답을 쓴다.
+ * - Gemini가 503·429·시간 초과면 다시 기다리지 않고 바로 OpenAI로, 12초(AI_HEDGE_MS) 넘게 답이 없으면 OpenAI에도 보내 먼저 온 답을 쓴다.
  * - 키가 있는 제공자만 쓴다. 순서를 바꾸려면 AI_ORDER=openai,gemini. 둘 다 없으면 오류.
  */
 export function getLlm(): LlmClient {
