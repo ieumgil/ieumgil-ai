@@ -4,11 +4,13 @@
 
 # 이음길 AI
 
+### 서비스 바로가기 → [ieumgil-ai.vercel.app](https://ieumgil-ai.vercel.app)
+
 **휠체어, 어르신, 유모차와 함께 가는 강릉·속초·동해 여행 일정**
 
 함께 가는 사람과 꼭 필요한 조건을 고르면, AI가 한국관광공사 무장애 정보 문장을 읽고 장소마다 **이 사람 기준으로** 갈 수 있는지 판단해 성격이 다른 일정 2\~3개를 짭니다. 공식 정보가 없는 항목은 숨기지 않고, 출발 전에 전화로 물어볼 질문과 공식 전화번호를 붙입니다.
 
-### [▶ 시연 영상 보기](https://youtu.be/nh-SC3vzJGE) · [예시 일정 바로 보기](https://ieumgil-ai.vercel.app/trip/example) · [직접 만들어 보기](https://ieumgil-ai.vercel.app)
+### [▶ 시연 영상 보기](https://youtu.be/nh-SC3vzJGE) · [예시 일정 바로 보기](https://ieumgil-ai.vercel.app/trip/example) · [발표 자료(PDF)](docs/presentation/ieumgil-ai-presentation.pdf)
 
 <sub>예시 일정: 휠체어 · 자가용(장애인 표지) · 강릉 1박 2일 · 꼭 가고 싶은 곳 오죽헌. 실제 AI가 미리 만든 일정 3개가 입력 없이 바로 열립니다(AI 호출 5회, 12초).</sub>
 
